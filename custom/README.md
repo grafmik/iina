@@ -44,6 +44,17 @@ In this format an uppercase letter means Shift: `Alt+D` is ⇧⌥D, `Meta+D` is 
 After changing shortcuts in IINA, copy the file back from the Library folder to
 `custom/input_conf/` and commit it on the `custom` branch.
 
+## Reopen the videos at launch (this branch's build)
+
+When IINA quits, `SavedSession` (`iina/SavedSession.swift`) saves the files open in a window, whether each one was paused,
+in full screen or in music mode, and the frame of its window. When IINA is launched without a file to open, it opens them
+again in place of the welcome window. The playback position is not part of it: mpv's watch later files already restore it.
+
+Both only work with Settings → General → History → "Resume last playback position" on
+(`defaults write com.colliderli.iina resumeLastPosition -bool true`, turned on for Mik on 2026-12-02). With this setting
+off, nothing is saved or reopened. The list is stored in the `iinaSavedSession` preference and forgotten as soon as it is
+read, so that a file making IINA crash is not opened again at every launch.
+
 ## Library check: `check_bundle_dylibs.sh`
 
 Lists the libraries the built app needs but does not contain, and fails if there are any.
@@ -53,4 +64,5 @@ Custom Rebase runs it after the Release build, so that a broken app is never ins
 tag being built. On 2026-11-25 the new set needed `libssl.4.dylib`, which the 1.5.1 project does not
 copy into the app, and the installed app could not be opened. The Custom Rebase recipe therefore only
 downloads the libraries when upstream changes `iina.xcodeproj` or `other/download_libs.sh`, or when
-`deps/lib` is empty. To repair `deps/lib`, copy the dylibs of a working app's `Contents/Frameworks`.
+`deps/lib` is empty. To repair `deps/lib`, copy the dylibs of the official DMG of the tag being built (its
+`IINA.app/Contents/Frameworks`, as on 2026-12-02 for 1.5.2), or of a working app built from the same tag.

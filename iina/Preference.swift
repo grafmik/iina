@@ -343,6 +343,8 @@ struct Preference {
 
     static let iinaLastPlayedFilePath = Key("iinaLastPlayedFilePath")
     static let iinaLastPlayedFilePosition = Key("iinaLastPlayedFilePosition")
+    /// Players open when IINA quit, see `SavedSession`.
+    static let iinaSavedSession = Key("iinaSavedSession")
 
     /** Internal */
     static let iinaEnablePluginSystem = Key("iinaEnablePluginSystem")

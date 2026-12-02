@@ -2431,8 +2431,11 @@ class MainWindowController: PlayerWindowController {
   func handleVideoSizeChange(keepWindowSize: Bool) {
     guard loaded, let window else { return }
 
+    // A window opened again at launch goes back to the screen and frame it had when IINA quit.
+    let restored = shouldApplyInitialWindowSize ? player.restoredState : nil
+    let restoredScreen = restored?.screen
     // When starting to play the file try and find the screen the window was previously on.
-    let screen = player.info.justStartedFile ? determineScreenToUse(window) : window.selectDefaultScreen()
+    let screen = restoredScreen ?? (player.info.justStartedFile ? determineScreenToUse(window) : window.selectDefaultScreen())
     let screenRect = screen.visibleFrame
     let screenSize = screenRect.size
 
@@ -2542,6 +2545,11 @@ class MainWindowController: PlayerWindowController {
       if oscPosition == .bottom {
         rect.size.height += oscBottomView.frame.height
       }
+    }
+
+    if restoredScreen != nil, let restoredFrame = restored?.windowFrame {
+      rect = restoredFrame.constrain(in: screenRect)
+      log("Restored the window frame of when IINA quit: \(rect)")
     }
 
     if Preference.unlockWindowAspectRatio && !player.info.justOpenedFile {

@@ -424,7 +424,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
   /** Show welcome window if `application(_:openFile:)` wasn't called, i.e. launched normally. */
   @objc
   func checkForShowingInitialWindow() {
-    if !openFileCalled {
+    if !openFileCalled, !SavedSession.restore() {
       showWelcomeWindow()
     }
   }
@@ -498,6 +498,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate {
       // shutdown sequence that should not occur.
       OnlineSubtitle.logout(timeout: terminationTimeout - 1)
     }
+
+    // Remember the players showing a file before their windows are closed, to open them again at
+    // the next launch.
+    SavedSession.save()
 
     // Close all windows. When a player window is closed it will send a stop command to mpv to stop
     // playback and unload the file.

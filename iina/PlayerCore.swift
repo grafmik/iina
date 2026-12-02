@@ -237,6 +237,8 @@ class PlayerCore: NSObject {
   var displayOSD: Bool = true
 
   var isInMiniPlayer = false
+  /// State saved when IINA quit, set when this player opens the file again at launch. See `restoredState`.
+  var savedSessionState: SavedSession.Player?
   /// Set this to `true` if user changes "music mode" status manually. This disables `autoSwitchToMusicMode`
   /// functionality for the duration of this player even if the preference is `true`. But if they manually change the
   /// "music mode" status again, change this to `false` so that the preference is honored again.
@@ -2770,18 +2772,28 @@ class PlayerCore: NSObject {
       AppDelegate.shared.openURLWindow.close()
     }
     if info.state == .loaded {
+      // A file opened again at launch is paused and in full screen as it was when IINA quit,
+      // instead of following the settings under "When media is opened".
+      let restored = restoredState
+      savedSessionState = nil
+      let pauseWhenOpen = restored?.paused ?? Preference.bool(for: .pauseWhenOpen)
+      let fullScreenWhenOpen = restored?.fullScreen ?? Preference.bool(for: .fullScreenWhenOpen)
       // If the media was loaded manually then playback was paused to avoid audio starting to play
       // before video is ready to be displayed. Now that the video is ready playback can be resumed
       // unless the IINA "Pause" setting is enabled under "When media is opened".
       let paused = mpv.getFlag(MPVOption.PlaybackControl.pause)
-      if paused, !Preference.bool(for: .pauseWhenOpen)  {
+      if paused, !pauseWhenOpen  {
         log("Resuming playback now that file has been loaded")
         mainWindow.videoView.displayActive()
         mpv.setFlag(MPVOption.PlaybackControl.pause, false, level: .verbose)
+      } else if !paused, pauseWhenOpen, restored != nil {
+        // The watch later file may have resumed playback.
+        log("Pausing playback as it was paused when IINA quit")
+        mpv.setFlag(MPVOption.PlaybackControl.pause, true, level: .verbose)
       }
-      info.state = Preference.bool(for: .pauseWhenOpen) ? .paused : .playing
+      info.state = pauseWhenOpen ? .paused : .playing
       syncUI(.playButton)
-      if Preference.bool(for: .fullScreenWhenOpen) && !mainWindow.fsState.isFullscreen && !isInMiniPlayer {
+      if fullScreenWhenOpen && !mainWindow.fsState.isFullscreen && !isInMiniPlayer {
         mainWindow.toggleWindowFullScreen()
       }
     }

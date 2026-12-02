@@ -232,6 +232,7 @@
 		84FBCB381EEACDDD0076C77C /* FFmpegController.m in Sources */ = {isa = PBXBuildFile; fileRef = 84FBCB371EEACDDD0076C77C /* FFmpegController.m */; };
 		57F0E9C444175510E3FA37DE /* ClipExporter.m in Sources */ = {isa = PBXBuildFile; fileRef = 260D56A91BFECC61F1BE8694 /* ClipExporter.m */; };
 		6270833FC2E6A275542EF1CD /* ClipSelection.swift in Sources */ = {isa = PBXBuildFile; fileRef = D928DED626802871FE3DC608 /* ClipSelection.swift */; };
+		45E03CC872FD4EC6A8D619DC /* SavedSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB43BD1CEC97401197F0A3D5 /* SavedSession.swift */; };
 		84FBF23E1EF06A90003EA491 /* ThumbnailCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84FBF23D1EF06A90003EA491 /* ThumbnailCache.swift */; };
 		8F49C36E213EFB7E0076C4F9 /* MiniPlayerWindowController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8F49C370213EFB7E0076C4F9 /* MiniPlayerWindowController.xib */; };
 		9E47DAC01E3CFA6D00457420 /* DurationDisplayTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E47DABF1E3CFA6D00457420 /* DurationDisplayTextField.swift */; };
@@ -992,6 +993,7 @@
 		D9D8EFEF1BA9501131BC12EB /* ClipExporter.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ClipExporter.h; sourceTree = "<group>"; };
 		260D56A91BFECC61F1BE8694 /* ClipExporter.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ClipExporter.m; sourceTree = "<group>"; };
 		D928DED626802871FE3DC608 /* ClipSelection.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ClipSelection.swift; sourceTree = "<group>"; };
+		BB43BD1CEC97401197F0A3D5 /* SavedSession.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SavedSession.swift; sourceTree = "<group>"; };
 		84FBF23D1EF06A90003EA491 /* ThumbnailCache.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ThumbnailCache.swift; sourceTree = "<group>"; };
 		875FDFA02157874B00F7F7FD /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/PrefOSCToolbarSettingsSheetController.strings; sourceTree = "<group>"; };
 		875FDFA22157876200F7F7FD /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/OpenURLWindowController.strings; sourceTree = "<group>"; };
@@ -1520,6 +1522,7 @@
 				D9D8EFEF1BA9501131BC12EB /* ClipExporter.h */,
 				260D56A91BFECC61F1BE8694 /* ClipExporter.m */,
 				D928DED626802871FE3DC608 /* ClipSelection.swift */,
+				BB43BD1CEC97401197F0A3D5 /* SavedSession.swift */,
 				842904E11F0EC01600478376 /* AutoFileMatcher.swift */,
 				846121BC1F35FCA500ABB39C /* DraggingDetect.swift */,
 				5114FA932DC704CE00D02435 /* NowPlayingInfoManager.swift */,
@@ -2357,6 +2360,7 @@
 				84FBCB381EEACDDD0076C77C /* FFmpegController.m in Sources */,
 				57F0E9C444175510E3FA37DE /* ClipExporter.m in Sources */,
 				6270833FC2E6A275542EF1CD /* ClipSelection.swift in Sources */,
+				45E03CC872FD4EC6A8D619DC /* SavedSession.swift in Sources */,
 				84C6D3641EB276E9009BF721 /* PlaybackHistory.swift in Sources */,
 				E3CB258F222799B800A62C47 /* MPVHook.swift in Sources */,
 				843FFD4D1D5DAA01001F3A44 /* RoundedTextFieldCell.swift in Sources */,
