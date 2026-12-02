@@ -2794,7 +2794,11 @@ class PlayerCore: NSObject {
       info.state = pauseWhenOpen ? .paused : .playing
       syncUI(.playButton)
       if fullScreenWhenOpen && !mainWindow.fsState.isFullscreen && !isInMiniPlayer {
-        mainWindow.toggleWindowFullScreen()
+        if restored != nil {
+          SavedSession.enterFullScreen(self)
+        } else {
+          mainWindow.toggleWindowFullScreen()
+        }
       }
     }
   }

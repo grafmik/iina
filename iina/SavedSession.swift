@@ -118,6 +118,53 @@ enum SavedSession {
     }
     return !players.isEmpty
   }
+
+  /// Players opened again waiting for their turn to enter full screen.
+  private static var playersWaitingForFullScreen: [PlayerCore] = []
+  /// Checks whether the window put in full screen last has finished entering it.
+  private static var fullScreenTimer: Timer?
+
+  /// Puts the window of a player opened again in full screen, once the windows put in full screen before it are.
+  ///
+  /// AppKit fails to put a window in full screen while another window is entering full screen, so when several windows were in full
+  /// screen they enter it one after the other.
+  static func enterFullScreen(_ player: PlayerCore) {
+    playersWaitingForFullScreen.append(player)
+    if fullScreenTimer == nil {
+      enterNextFullScreen()
+    }
+  }
+
+  private static func enterNextFullScreen() {
+    guard !playersWaitingForFullScreen.isEmpty else { return }
+    let player = playersWaitingForFullScreen.removeFirst()
+    guard let window = player.mainWindow, player.info.state.active, !player.isInMiniPlayer,
+          window.fsState == .windowed else {
+      enterNextFullScreen()
+      return
+    }
+    window.toggleWindowFullScreen()
+    // AppKit only reports that the window is entering full screen once the animation starts.
+    let start = Date()
+    var started = false
+    fullScreenTimer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { timer in
+      let finished: Bool
+      switch window.fsState {
+      case .animating:
+        started = true
+        finished = false
+      case .fullscreen:
+        finished = true
+      case .windowed:
+        // Back to a window after the animation started: AppKit failed to enter full screen.
+        finished = started
+      }
+      guard finished || Date().timeIntervalSince(start) > 5 else { return }
+      timer.invalidate()
+      fullScreenTimer = nil
+      enterNextFullScreen()
+    }
+  }
 }
 
 extension PlayerCore {
