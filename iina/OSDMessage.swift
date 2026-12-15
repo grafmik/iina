@@ -107,6 +107,7 @@ enum OSDMessage {
   case clipExportFailed(String)  // reason
   case deletionMarked(String)  // filename
   case deletionCancelled
+  case deletionDone(String)  // filename
   case stop
   case chapter(String)
   case track(MPVTrack)
@@ -175,6 +176,7 @@ enum OSDMessage {
     case .clipNotSelected: fallthrough
     case .deletionMarked: fallthrough
     case .deletionCancelled: fallthrough
+    case .deletionDone: fallthrough
     case .cannotConnect: fallthrough
     case .cannotLogin: fallthrough
     case .downloadedSub: fallthrough
@@ -407,6 +409,10 @@ enum OSDMessage {
     case .deletionCancelled:
       return (NSLocalizedString("osd.deletion.cancelled", value: "Deletion Cancelled", comment: "Deletion Cancelled"),
               .normal)
+
+    case .deletionDone(let filename):
+      return (NSLocalizedString("osd.deletion.done", value: "Moved to Trash", comment: "Moved to Trash"),
+              .withText(filename))
 
     case .stop:
       return (NSLocalizedString("osd.stop", comment: "Stop"), .normal)

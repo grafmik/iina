@@ -223,6 +223,8 @@ class PlayerCore: NSObject {
   private(set) var fileMarkedForDeletion: URL?
   /// File moved to the trash whose entry is removed from the playlist once the next file has started.
   private var trashedFileInPlaylist: String?
+  /// Name of the file moved to the trash, shown in the OSD once the next file plays.
+  private var trashedFileToAnnounce: String?
 
   var plugins: [JavascriptPluginInstance] = []
   private var pluginMap: [String: JavascriptPluginInstance] = [:]
@@ -964,6 +966,8 @@ class PlayerCore: NSObject {
     // The file is no longer shown once the window is closed or IINA quits.
     trashFileMarkedForDeletion()
     trashedFileInPlaylist = nil
+    // The window is closing: there is no OSD left to show the message in.
+    trashedFileToAnnounce = nil
 
     // The player may already be stopped in which case the state must not be set to stopping.
     if info.state != .idle {
@@ -1593,6 +1597,7 @@ class PlayerCore: NSObject {
       log("Moving \(url.lastPathComponent) to the trash")
       try FileManager.default.trashItem(at: url, resultingItemURL: nil)
       trashedFileInPlaylist = url.path
+      trashedFileToAnnounce = url.lastPathComponent
     } catch let error {
       log("Cannot move \(url.path) to the trash: \(error.localizedDescription)", level: .error)
       DispatchQueue.main.async {
@@ -2514,7 +2519,18 @@ class PlayerCore: NSObject {
       mainWindow.liveText.requestAnalysis()
     }
 
-    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { self.info.disableOSDForFileLoading = false }
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+      self.info.disableOSDForFileLoading = false
+      self.announceTrashedFile()
+    }
+  }
+
+  /// Shows the name of the file moved to the trash. Waits for the next file to play, so that the OSD showing the name of the
+  /// next file does not hide the message, and the OSD is no longer disabled for file loading.
+  private func announceTrashedFile() {
+    guard let filename = trashedFileToAnnounce else { return }
+    trashedFileToAnnounce = nil
+    sendOSD(.deletionDone(filename), forcedTimeout: 4)
   }
 
   func refreshEdrMode() {

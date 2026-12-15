@@ -203,6 +203,7 @@
 "osd.clip.export_failed" = "Impossible d'enregistrer l'extrait";
 "osd.deletion.marked" = "Sera mise à la corbeille une fois quittée";
 "osd.deletion.cancelled" = "Suppression annulée";
+"osd.deletion.done" = "Vidéo mise à la corbeille";
 "clip.error.open" = "Le fichier ne peut pas être lu";
 "clip.error.write" = "L'extrait ne peut pas être écrit";
 "clip.error.encode" = "L'extrait ne peut pas être encodé";
