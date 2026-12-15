@@ -2244,6 +2244,11 @@ class MainWindowController: PlayerWindowController {
 
   @objc
   func hideOSD() {
+    // While the current file is marked for deletion, its message comes back in place of hiding when another one times out.
+    if !isShowingPersistentOSD, let message = player.deletionMarkOSD {
+      displayOSD(message, autoHide: false)
+      return
+    }
     NSAnimationContext.runAnimationGroup({ (context) in
       self.osdAnimationState = .willHide
       context.duration = OSDAnimationDuration

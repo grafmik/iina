@@ -1585,8 +1585,15 @@ class PlayerCore: NSObject {
       trashFileMarkedForDeletion()
       log("Marked \(url.lastPathComponent) for deletion once it is no longer played")
       fileMarkedForDeletion = url
-      sendOSD(.deletionMarked(url.lastPathComponent))
+      // Stays shown until the file is left or its deletion cancelled, see `MainWindowController.hideOSD()`.
+      sendOSD(.deletionMarked(url.lastPathComponent), autoHide: false)
     }
+  }
+
+  /// The OSD message kept on screen while the current file is marked for deletion, `nil` if it is not marked.
+  var deletionMarkOSD: OSDMessage? {
+    guard let url = fileMarkedForDeletion, url == info.currentURL, info.state.active else { return nil }
+    return .deletionMarked(url.lastPathComponent)
   }
 
   /// Moves the file marked for deletion to the trash.
@@ -2328,7 +2335,13 @@ class PlayerCore: NSObject {
 
   func fileEnded(_ dueToStopCommand: Bool) {
     // The file marked for deletion is no longer played: another file is played, or playback stopped.
-    trashFileMarkedForDeletion()
+    if fileMarkedForDeletion != nil {
+      trashFileMarkedForDeletion()
+      // Its message has no time out: hide it, in case no other file is played to replace it.
+      if mainWindow.loaded {
+        mainWindow.hideOSD()
+      }
+    }
     // if receive end-file when loading file, might be error
     // wait for idle
     if info.state == .loading || info.state == .starting {
