@@ -37,6 +37,8 @@ enum SavedSession {
       guard player.info.state.active, let url = player.info.currentURL, url.isFileURL || url.scheme != nil,
             let window = player.currentWindow,
             window.isVisible || window.isMiniaturized || player.mainWindow.pipStatus == .inPIP else { return nil }
+      // A file marked for deletion is moved to the trash when its window is closed.
+      guard url != player.fileMarkedForDeletion else { return nil }
       self.url = url
       paused = player.info.state == .paused
       musicMode = player.isInMiniPlayer

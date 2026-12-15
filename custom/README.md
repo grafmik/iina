@@ -55,6 +55,15 @@ Both only work with Settings → General → History → "Resume last playback p
 off, nothing is saved or reopened. The list is stored in the `iinaSavedSession` preference and forgotten as soon as it is
 read, so that a file making IINA crash is not opened again at every launch.
 
+## Delete the current file once it is left (this branch's build)
+
+`delete-current-file` (⇧⌥D, also File → Delete Current File) no longer moves the file to the trash at once: it marks it,
+playback goes on, and the OSD says so. The file is moved to the trash once it is no longer played: another file is played
+(next, previous, end of the file), its window is closed or IINA quits. Its playlist entry is removed once the next file has
+started. Pressing ⇧⌥D again on the same file cancels the deletion. A marked file is not saved in the session reopened at
+launch. Code: `PlayerCore.toggleDeletionMarkOfCurrentFile()` and the calls of `trashFileMarkedForDeletion()`.
+`delete-current-file-hard` still deletes at once.
+
 ## Library check: `check_bundle_dylibs.sh`
 
 Lists the libraries the built app needs but does not contain, and fails if there are any.

@@ -51,15 +51,10 @@ class MainMenuActionHandler: NSResponder, NSMenuItemValidation {
     NSWorkspace.shared.activateFileViewerSelecting([url])
   }
 
+  /// Marks the current file to be moved to the trash once another file is played, its window is closed or IINA quits.
+  /// Used again on the same file, cancels the deletion.
   @objc func menuDeleteCurrentFile(_ sender: NSMenuItem) {
-    guard let url = player.info.currentURL, !player.info.isNetworkResource else { return }
-    do {
-      let index = player.mpv.getInt(MPVProperty.playlistPos)
-      player.playlistRemove(index)
-      try FileManager.default.trashItem(at: url, resultingItemURL: nil)
-    } catch let error {
-      Utility.showAlert("playlist.error_deleting", arguments: [error.localizedDescription])
-    }
+    player.toggleDeletionMarkOfCurrentFile()
   }
 
   // currently only being used for key command

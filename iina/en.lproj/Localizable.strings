@@ -200,6 +200,8 @@
 "osd.clip.exporting_share" = "Saving Clip for Sharing…";
 "osd.clip.exported" = "Clip Saved";
 "osd.clip.export_failed" = "Cannot Save Clip";
+"osd.deletion.marked" = "Will Be Moved to Trash Once Closed";
+"osd.deletion.cancelled" = "Deletion Cancelled";
 "clip.error.open" = "The file cannot be read";
 "clip.error.write" = "The clip cannot be written";
 "clip.error.encode" = "The clip cannot be encoded";

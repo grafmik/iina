@@ -219,6 +219,11 @@ class PlayerCore: NSObject {
 
   var receivedEndFileWhileLoading: Bool = false
 
+  /// File marked by the `delete-current-file` command, moved to the trash once it is no longer played.
+  private(set) var fileMarkedForDeletion: URL?
+  /// File moved to the trash whose entry is removed from the playlist once the next file has started.
+  private var trashedFileInPlaylist: String?
+
   var plugins: [JavascriptPluginInstance] = []
   private var pluginMap: [String: JavascriptPluginInstance] = [:]
   var events = EventController()
@@ -718,6 +723,7 @@ class PlayerCore: NSObject {
     guard !backgroundTaskInUse else { return }
     log("Shutting down")
     savePlayerState()
+    trashFileMarkedForDeletion()
     mpv.mpvQuit()
   }
 
@@ -955,6 +961,9 @@ class PlayerCore: NSObject {
   func stop() {
     guard info.state != .shutDown else { return }
     savePlaybackPosition()
+    // The file is no longer shown once the window is closed or IINA quits.
+    trashFileMarkedForDeletion()
+    trashedFileInPlaylist = nil
 
     // The player may already be stopped in which case the state must not be set to stopping.
     if info.state != .idle {
@@ -1559,6 +1568,50 @@ class PlayerCore: NSObject {
     postNotification(.iinaPlaylistChanged)
   }
 
+  // MARK: - Deletion of the current file
+
+  /// Marks the current file to be moved to the trash once it is no longer played, or cancels the mark if it was already marked.
+  func toggleDeletionMarkOfCurrentFile() {
+    guard let url = info.currentURL, !info.isNetworkResource else { return }
+    if fileMarkedForDeletion == url {
+      log("Cancelled the deletion of \(url.lastPathComponent)")
+      fileMarkedForDeletion = nil
+      sendOSD(.deletionCancelled)
+    } else {
+      trashFileMarkedForDeletion()
+      log("Marked \(url.lastPathComponent) for deletion once it is no longer played")
+      fileMarkedForDeletion = url
+      sendOSD(.deletionMarked(url.lastPathComponent))
+    }
+  }
+
+  /// Moves the file marked for deletion to the trash.
+  private func trashFileMarkedForDeletion() {
+    guard let url = fileMarkedForDeletion else { return }
+    fileMarkedForDeletion = nil
+    do {
+      log("Moving \(url.lastPathComponent) to the trash")
+      try FileManager.default.trashItem(at: url, resultingItemURL: nil)
+      trashedFileInPlaylist = url.path
+    } catch let error {
+      log("Cannot move \(url.path) to the trash: \(error.localizedDescription)", level: .error)
+      DispatchQueue.main.async {
+        Utility.showAlert("playlist.error_deleting", arguments: [error.localizedDescription])
+      }
+    }
+  }
+
+  /// Removes the entry of the file moved to the trash from the playlist. Done once another file has started, as mpv may still
+  /// consider the trashed file as the current entry when it ends, and removing the current entry would skip the next one.
+  private func removeTrashedFileFromPlaylist(startedPath: String) {
+    guard let path = trashedFileInPlaylist else { return }
+    trashedFileInPlaylist = nil
+    guard path != startedPath else { return }
+    let count = mpv.getInt(MPVProperty.playlistCount)
+    guard let index = (0..<count).first(where: { mpv.getString(MPVProperty.playlistNFilename($0)) == path }) else { return }
+    playlistRemove(index)
+  }
+
   func playlistRemove(_ index: Int) {
     mpv.playlistRemove(index)
     info.isShuffled = false
@@ -2096,6 +2149,7 @@ class PlayerCore: NSObject {
       info.mpvMd5 = Utility.mpvWatchLaterMd5(url, ignorePathInWatchLaterConfig)
     }
     info.isNetworkResource = !info.currentURL!.isFileURL
+    removeTrashedFileFromPlaylist(startedPath: path)
 
     // set "date last opened" attribute
     if let url = info.currentURL, url.isFileURL {
@@ -2268,6 +2322,8 @@ class PlayerCore: NSObject {
   }
 
   func fileEnded(_ dueToStopCommand: Bool) {
+    // The file marked for deletion is no longer played: another file is played, or playback stopped.
+    trashFileMarkedForDeletion()
     // if receive end-file when loading file, might be error
     // wait for idle
     if info.state == .loading || info.state == .starting {

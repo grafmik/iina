@@ -53,7 +53,7 @@
 "iina.toggle-mirror" = "Activer/désactiver le miroir";
 "iina.save-playlist" = "Enregistrer la liste de lecture";
 "iina.show-current-file-in-finder" = "Afficher le fichier actuel dans le Finder";
-"iina.delete-current-file" = "Supprimer le fichier en cours";
+"iina.delete-current-file" = "Supprimer le fichier en cours une fois quitté (encore pour annuler)";
 "iina.delete-current-file-hard" = "Supprimer le fichier en cours sans passer par la corbeille";
 "iina.find-online-subs" = "Trouver des sous-titres en ligne";
 "iina.save-downloaded-sub" = "Sauvegarder les sous-titres téléchargés";

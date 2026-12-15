@@ -201,6 +201,8 @@
 "osd.clip.exporting_share" = "Enregistrement pour partager…";
 "osd.clip.exported" = "Extrait enregistré";
 "osd.clip.export_failed" = "Impossible d'enregistrer l'extrait";
+"osd.deletion.marked" = "Sera mise à la corbeille une fois quittée";
+"osd.deletion.cancelled" = "Suppression annulée";
 "clip.error.open" = "Le fichier ne peut pas être lu";
 "clip.error.write" = "L'extrait ne peut pas être écrit";
 "clip.error.encode" = "L'extrait ne peut pas être encodé";
