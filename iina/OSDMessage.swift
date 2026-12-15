@@ -105,7 +105,7 @@ enum OSDMessage {
   case clipExportingForSharing(Double)  // fraction written
   case clipExported(String)  // filename
   case clipExportFailed(String)  // reason
-  case deletionMarked(String)  // filename
+  case deletionMarked
   case deletionCancelled
   case deletionDone(String)  // filename
   case stop
@@ -402,17 +402,17 @@ enum OSDMessage {
       return (NSLocalizedString("osd.clip.export_failed", value: "Cannot Save Clip", comment: "Cannot Save Clip"),
               .withText(reason))
 
-    case .deletionMarked(let filename):
+    case .deletionMarked:
       return (NSLocalizedString("osd.deletion.marked", value: "Will Be Moved to Trash Once Closed",
-                                comment: "Will Be Moved to Trash Once Closed"), .withText(filename))
+                                comment: "Will Be Moved to Trash Once Closed"), .normal)
 
     case .deletionCancelled:
       return (NSLocalizedString("osd.deletion.cancelled", value: "Deletion Cancelled", comment: "Deletion Cancelled"),
               .normal)
 
     case .deletionDone(let filename):
-      return (NSLocalizedString("osd.deletion.done", value: "Moved to Trash", comment: "Moved to Trash"),
-              .withText(filename))
+      return (String(format: NSLocalizedString("osd.deletion.done", value: "Moved to Trash : %@",
+                                               comment: "Moved to Trash : <filename>"), filename), .normal)
 
     case .stop:
       return (NSLocalizedString("osd.stop", comment: "Stop"), .normal)

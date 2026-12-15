@@ -202,7 +202,7 @@
 "osd.clip.export_failed" = "Cannot Save Clip";
 "osd.deletion.marked" = "Will Be Moved to Trash Once Closed";
 "osd.deletion.cancelled" = "Deletion Cancelled";
-"osd.deletion.done" = "Moved to Trash";
+"osd.deletion.done" = "Moved to Trash : %@";
 "clip.error.open" = "The file cannot be read";
 "clip.error.write" = "The clip cannot be written";
 "clip.error.encode" = "The clip cannot be encoded";

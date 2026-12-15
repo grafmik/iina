@@ -1586,14 +1586,14 @@ class PlayerCore: NSObject {
       log("Marked \(url.lastPathComponent) for deletion once it is no longer played")
       fileMarkedForDeletion = url
       // Stays shown until the file is left or its deletion cancelled, see `MainWindowController.hideOSD()`.
-      sendOSD(.deletionMarked(url.lastPathComponent), autoHide: false)
+      sendOSD(.deletionMarked, autoHide: false)
     }
   }
 
   /// The OSD message kept on screen while the current file is marked for deletion, `nil` if it is not marked.
   var deletionMarkOSD: OSDMessage? {
     guard let url = fileMarkedForDeletion, url == info.currentURL, info.state.active else { return nil }
-    return .deletionMarked(url.lastPathComponent)
+    return .deletionMarked
   }
 
   /// Moves the file marked for deletion to the trash.

@@ -58,12 +58,13 @@ read, so that a file making IINA crash is not opened again at every launch.
 ## Delete the current file once it is left (this branch's build)
 
 `delete-current-file` (⇧⌥D, also File → Delete Current File) no longer moves the file to the trash at once: it marks it,
-playback goes on, and the OSD says so until the file is left or the deletion cancelled (other messages show over it,
-then it comes back). The file is moved to the trash once it is no longer played: another file is played (next, previous,
-end of the file), its window is closed or IINA quits. Its playlist entry is removed once the next file has started, and
-once it plays the OSD shows "Moved to Trash" with the name of the trashed file for 4 seconds (not when the file is trashed
-because its window is closed or IINA quits). Pressing ⇧⌥D again on the same file cancels the deletion. A marked file is
-not saved in the session reopened at launch. Code: `PlayerCore.toggleDeletionMarkOfCurrentFile()` and the calls of `trashFileMarkedForDeletion()`.
+playback goes on, and the OSD says so (without the file name) until the file is left or the deletion cancelled (other
+messages show over it, then it comes back). The file is moved to the trash once it is no longer played: another file is
+played (next, previous, end of the file), its window is closed or IINA quits. Its playlist entry is removed once the
+next file has started, and once it plays the OSD shows "Moved to Trash : <name of the trashed file>" for 4 seconds (not
+when the file is trashed because its window is closed or IINA quits). Pressing ⇧⌥D again on the same file cancels the
+deletion. A marked file is not saved in the session reopened at launch. Code:
+`PlayerCore.toggleDeletionMarkOfCurrentFile()` and the calls of `trashFileMarkedForDeletion()`.
 `delete-current-file-hard` still deletes at once.
 
 ## Library check: `check_bundle_dylibs.sh`
