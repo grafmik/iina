@@ -2449,8 +2449,19 @@ class PlayerCore: NSObject {
     // close the window if stopped
     if info.state.loaded ||  // stopped by mpv
         (info.state == .stopping && (currentWindow?.isVisible ?? false)) {  // user sent stop command
+      let playbackEnded = info.state.loaded
       DispatchQueue.main.async {
+        let closingWindow = self.currentWindow
         self.currentController.close()
+        // Once the last file of the last player window has been played, show what IINA shows when launched without a file,
+        // instead of leaving IINA without any window.
+        let otherPlayerWindowOpen = NSApp.windows.contains {
+          $0 !== closingWindow && ($0.isVisible || $0.isMiniaturized) && $0.windowController is PlayerWindowController
+        }
+        if playbackEnded, !otherPlayerWindowOpen, !AppDelegate.shared.isTerminating {
+          self.log("Last player window closed at the end of playback, showing the welcome window")
+          AppDelegate.shared.showWelcomeWindow(checkingForUpdatedData: true)
+        }
       }
     }
     if info.state != .loading {

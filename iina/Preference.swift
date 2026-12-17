@@ -1228,7 +1228,8 @@ struct Preference {
     .userDefinedConfDir: "~/.config/mpv/",
     .iinaEnablePluginSystem: false,
 
-    .keepOpenOnFileEnd: true,
+    // Custom: the window closes once the last file has been played, see `PlayerCore.idleActiveChanged()`.
+    .keepOpenOnFileEnd: false,
     .quitWhenNoOpenedWindow: false,
     .useExactSeek: SeekOption.relative.rawValue,
     .followGlobalSeekTypeWhenAdjustSlider: false,

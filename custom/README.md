@@ -67,6 +67,13 @@ deletion. A marked file is not saved in the session reopened at launch. Code:
 `PlayerCore.toggleDeletionMarkOfCurrentFile()` and the calls of `trashFileMarkedForDeletion()`.
 `delete-current-file-hard` still deletes at once.
 
+## Close the window at the end of the last file (this branch's build)
+
+The default of Settings → General → "Keep window open after playback finishes" (`keepOpenOnFileEnd`) is off: once the last
+file of the playlist has been played, its window closes. If no other player window is open, IINA then shows what it shows
+when launched without a file (the welcome window, as set in "Action after launch"), instead of staying without a window.
+Code: `PlayerCore.idleActiveChanged()`. Turning the setting back on keeps the last frame on screen, as upstream does.
+
 ## Library check: `check_bundle_dylibs.sh`
 
 Lists the libraries the built app needs but does not contain, and fails if there are any.
